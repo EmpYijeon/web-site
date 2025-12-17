@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Sayfa - [Yasemin Akçin] | Dijital Evrenin Lideri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Renk Paleti (Tüm site ile uyumlu) */
+        :root {
+            --primary-color: #00bcd4; /* Açık Mavi/Turkuaz */
+            --secondary-color: #ff9800; /* Turuncu/Amber */
+            --bg-dark: #121212; /* Ekstra Koyu Arka Plan */
+            --text-light: #e0e0e0; /* Açık Yazı Rengi */
+            --card-dark: #1e1e1e; /* Kart Arka Planı */
+            --shadow-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Genel Stiller ve Font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark); 
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h2, h3, h4 { color: var(--primary-color); font-weight: 600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navigasyon Stilleri (Diğer Sayfalarla Uyumlu) */
+        nav ul {
+            list-style-type: none; margin: 0; padding: 0;
+            background-color: #1e1e1e; text-align: center; box-shadow: 0 1px 5px var(--shadow-color);
+        }
+        nav ul li { display: inline-block; }
+        nav ul li a {
+            display: block; color: var(--text-light); padding: 18px 25px;
+            text-decoration: none; transition: background-color 0.3s; font-weight: 500;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary-color); color: var(--bg-dark);
+        }
+
+        /* MUHTEŞEM HERO SECTION STİLİ (Tam Ekran) */
+        .hero-container {
+            height: 100vh; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative; z-index: 1; overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0a0a0a 100%);
+            margin-bottom: -56px; 
+        }
+        
+        /* Arka Plan Parçacık Animasyonu (CSS ONLY - YAPAY ZEKA TEMALI) */
+        .background-dots {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden; opacity: 0.15;
+        }
+        .background-dots::before {
+            content: ""; position: absolute; width: 100%; height: 100%;
+            background-image: radial-gradient(#00bcd4 1px, transparent 1px);
+            background-size: 40px 40px; animation: dot-flow 60s linear infinite;
+        }
+        @keyframes dot-flow {
+            from { transform: translate(0, 0); }
+            to { transform: translate(40px, 40px); }
+        }
+
+        /* BAŞLIK VE YAZI */
+        .hero-content {
+            z-index: 2; max-width: 900px; padding: 20px;
+            background-color: rgba(30, 30, 30, 0.5); border-radius: 15px;
+            backdrop-filter: blur(5px); border: 1px solid rgba(0, 188, 212, 0.3);
+            animation: content-in 1s ease-out;
+        }
+        @keyframes content-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content h1 {
+            font-size: 5.5em; font-weight: 900; margin-bottom: 5px;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(0, 188, 212, 0.8), 0 0 30px rgba(0, 188, 212, 0.4);
+            letter-spacing: 2px;
+        }
+        .hero-content .tagline {
+            font-size: 2em; color: var(--secondary-color); font-weight: 300;
+            margin-bottom: 40px; text-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+        }
+
+        /* CALL TO ACTION BUTONU */
+        .cta-button {
+            display: inline-block; background-color: var(--secondary-color);
+            color: var(--bg-dark); padding: 18px 45px; text-decoration: none;
+            border-radius: 50px; font-weight: 700; font-size: 1.2em;
+            transition: all 0.4s ease-in-out; box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+            border: none;
+        }
+        .cta-button:hover {
+            background-color: var(--primary-color); color: var(--bg-dark);
+            transform: scale(1.1); box-shadow: 0 5px 25px rgba(0, 188, 212, 0.8);
+        }
+
+        /* YENİ BÖLÜM 1: HİKAYE/PROFİL ÖZETİ */
+        .profile-summary {
+            padding: 100px 0; background-color: var(--card-dark); text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+            position: relative;
+        }
+        .profile-summary .container { max-width: 900px; }
+        .profile-summary h2 { 
+            font-size: 2.8em; margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--secondary-color);
+        }
+        .a0a0a {
+            width: 100%;
+            margin-bottom: -56px; 
+        }
+        
+        /* Arka Plan Parçacık Animasyonu (CSS ONLY - YAPAY ZEKA TEMALI) */
+        .background-dots {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; overflow: hidden; opacity: 0.15;
+        }
+        .background-dots::before {
+            content: ""; position: absolute; width: 100%; height: 100%;
+            background-image: radial-gradient(#00bcd4 1px, transparent 1px);
+            background-size: 40px 40px; animation: dot-flow 60s linear infinite;
+        }
+        @keyframes dot-flow {
+            from { transform: translate(0, 0); }
+            to { transform: translate(40px, 40px); }
+        }
+
+        /* BAŞLIK VE YAZI */
+        .hero-content {
+            z-index: 2; max-width: 900px; padding: 20px;
+            background-color: rgba(30, 30, 30, 0.5); border-radius: 15px;
+            backdrop-filter: blur(5px); border: 1px solid rgba(0, 188, 212, 0.3);
+            animation: content-in 1s ease-out;
+        }
+        @keyframes content-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content h1 {
+            font-size: 5.5em; font-weight: 900; margin-bottom: 5px;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(0, 188, 212, 0.8), 0 0 30px rgba(0, 188, 212, 0.4);
+            letter-spacing: 2px;
+        }
+        .hero-content .tagline {
+            font-size: 2em; color: var(--secondary-color); font-weight: 300;
+            margin-bottom: 40px;
+            text-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+        }
+
+        /* CALL TO ACTION BUTONU */
+        .cta-button {
+            display: inline-block; background-color: var(--secondary-color);
+            color: var(--bg-dark); padding: 18px 45px; text-decoration: none;
+            border-radius: 50px; font-weight: 700; font-size: 1.2em;
+            transition: all 0.4s ease-in-out; box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+            border: none;
+        }
+        .cta-button:hover {
+            background-color: var(--primary-color); color: var(--bg-dark);
+            transform: scale(1.1); box-shadow: 0 5px 25px rgba(0, 188, 212, 0.8);
+        }
+
+        /* YENİ BÖLÜM 1: HİKAYE/PROFİL ÖZETİ */
+        .profile-summary {
+            padding: 100px 0; background-color: var(--card-dark); text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+            position: relative;
+        }
+        .profile-summary .container { max-width: 900px; }
+        .profile-summary h2 { 
+            font-size: 2.8em; margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--secondary-color);
+        }
+        .profile-summary p { 
+            font-size: 1.2em; color: var(--text-light); margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .summary-read-more {
+            background-color: transparent; border: 2px solid var(--primary-color); padding: 12px 30px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; transition: all 0.3s;
+        }
+        .summary-read-more:hover {
+            background-color: var(--primary-color); color: var(--bg-dark);
+            transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 188, 212, 0.5);
+        }
+
+        /* YENİ BÖLÜM 2: YETENEKLER TEASER */
+        .skills-teaser {
+            padding: 80px 0; text-align: center; background-color: var(--bg-dark);
+            border-bottom: 1px solid #333;
+        }
+        .skills-teaser h2 { margin-bottom: 40px; font-size: 2.5em; }
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px; text-align: left;
+        }
+        .skill-item { margin-bottom: 25px; }
+        .skill-name {
+            display: flex; justify-content: space-between; font-weight: 600;
+            color: var(--text-light); margin-bottom: 8px; font-size: 1.1em;
+        }
+        .progress-bar { background-color: #555; border-radius: 5px; height: 15px; overflow: hidden; }
+        .progress {
+            background-color: var(--secondary-color); height: 100%; border-radius: 5px;
+            transition: width 1s ease-in-out; box-shadow: 0 0 8px rgba(255, 152, 0, 0.7);
+        }
+
+        /* YENİ BÖLÜM 3: PROJELER HIZLI BAKIŞ */
+        .projects-teaser {
+            padding: 80px 0; text-align: center; background-color: var(--card-dark);
+        }
+        .projects-teaser h2 { margin-bottom: 40px; font-size: 2.5em; }
+        .project-grid-small {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .project-card-small {
+            background-color: var(--bg-dark); padding: 30px; border-radius: 12px;
+            box-shadow: 0 6px 18px var(--shadow-color); transition: all 0.4s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+        .project-card-small:hover {
+            transform: translateY(-10px); box-shadow: 0 15px 35px var(--shadow-color);
+        }
+        .project-card-small h3 { font-size: 1.6em; margin-top: 0; color: var(--text-light); }
+        .project-card-small p { color: #aaa; }
+        .project-card-link { 
+            display: inline-block; color: var(--secondary-color); font-weight: 600;
+            text-decoration: none; margin-top: 10px;
+        }
+
+        /* Responsive Düzenleme */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 4em; }
+            .hero-content .tagline { font-size: 1.5em; }
+        }
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 2.5em; }
+            .hero-content .tagline { font-size: 1.2em; }
+            .hero-content { padding: 15px; }
+            .cta-button { padding: 12px 30px; font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Ana Sayfa</a></li>
+            <li><a href="about.html">Hakkımda</a></li>
+            <li><a href="projects.html">Projelerim</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section class="hero-container">
+            <div class="background-dots"></div>
+            
+            <div class="hero-content">
+                <div class="hero-content">
+    <h1 class="main-title">Kodlama Sanatı & Yapay Zeka</h1>
+    <p class="tagline">Disiplinli Kararlılıkla Dijital Evrenin Sınırlarını Zorluyorum.</p>
+    <a href="about.html" class="cta-button">Hakkımda Daha Fazlasını Keşfet</a>
+</div>
+</section>
+
+<section class="profile-summary">
+    <div class="container">
+        <h2>Sporun Disiplininden Dijital Vizyona</h2>
+        <p>
+            Yıllarca Futbol Hakemliği, Boks ve Atletizm ile ilgilenmemin getirdiği anlık karar verme, yüksek odaklanma ve baskı altında çalışma yeteneklerimi; Yapay Zeka ve Robotik Kodlamaya duyduğum derin ilgiyle birleştirdim. Sahadaki disiplinli yaklaşımımı, şimdi algoritmaların ve otonom sistemlerin büyüleyici dünyasına taşıyor, kararlılıkla dijital dünyanın sınırlarını zorluyorum.
+        </p>
+        <a href="about.html" class="summary-read-more">Tüm Hikayemi Oku</a>
+    </div>
+</section>
+
+<section class="skills-teaser">
+    <div class="container">
+        <h2>Öne Çıkan Teknik Beceriler</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <div class="skill-name"><span>Yapay Zeka & Robotik Kodlama</span><span>%90</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name"><span>HTML5, CSS3 & Duyarlı Tasarım</span><span>%95</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name"><span>JavaScript (Problem Çözme)</span><span>%85</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name"><span>Figma & UI/UX Tasarımı</span><span>%80</span></div>
+                <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="projects-teaser">
+    <div class="container">
+        <h2>En Yeni Projelerimden Örnekler</h2>
+        <div class="project-grid-small">
+            <div class="project-card-small">
+                <div class="hobby-icon">💻</div>
+                <h3>Akıllı Robotik Asistan</h3>
+                <p>Yapay zeka ile entegre edilmiş otonom sistem projesi.</p>
+                <a href="projects.html" class="project-card-link">İncele →</a>
+            </div>
+            <div class="project-card-small">
+                <div class="hobby-icon">🌐</div>
+                <h3>Duyarlı Portföy Sitesi</h3>
+                <p>Modern HTML/CSS ile sıfırdan tasarlanmış profesyonel site.</p>
+                 <a href="projects.html" class="project-card-link">İncele →</a>
+            </div>  <div class="project-card-small">
+                        <div class="hobby-icon">⚙️</div>
+                        <h3>Veri Analizi Dashboard</h3>
+                        <p>Büyük veri setlerini görselleştiren etkileşimli panel.</p>
+                         <a href="projects.html" class="project-card-link">İncele →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        </main>
+    
+    <script>
+        // Progress Bar Animasyonu (Sayfa Yüklendiğinde Etkinleşir)
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBars = document.querySelectorAll('.progress');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%'; 
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 100); 
+            });
+        });
+    </script>
+</body>
+</html> 

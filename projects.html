@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projelerim - [Yasemin Akçin] | Efsanevi Çalışmalar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Renk Paleti (Tüm site ile uyumlu) */
+        :root {
+            --primary-color: #00bcd4; /* Açık Mavi/Turkuaz */
+            --secondary-color: #ff9800; /* Turuncu/Amber */
+            --bg-dark: #121212; /* Ekstra Koyu Arka Plan */
+            --text-light: #e0e0e0; /* Açık Yazı Rengi */
+            --card-dark: #1e1e1e; /* Kart Arka Planı */
+            --shadow-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Genel Stiller ve Font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark); 
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navigasyon Stilleri (Diğer Sayfalarla Uyumlu) */
+        nav ul {
+            list-style-type: none; margin: 0; padding: 0;
+            background-color: #1e1e1e; text-align: center; box-shadow: 0 1px 5px var(--shadow-color);
+        }
+        nav ul li { display: inline-block; }
+        nav ul li a {
+            display: block; color: var(--text-light); padding: 18px 25px;
+            text-decoration: none; transition: background-color 0.3s; font-weight: 500;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary-color); color: var(--bg-dark);
+        }
+
+        /* PROJELER BÖLÜMÜ */
+        .projects-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .projects-section h1 {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 60px;
+            text-shadow: 0 0 10px rgba(0, 188, 212, 0.4);
+        }
+
+        /* PROJE KARTLARI GRİD DÜZENİ */
+        .project-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* PROJE KARTI STİLİ */
+        .project-card {
+            background-color: var(--card-dark);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px 
+            var(--shadow-color);
+            overflow: hidden;
+            border: 1px solid #333;
+            text-align: left;
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border-color: var(--secondary-color);
+        }
+
+        /* Proje Resim Alanı (Görsel İçin Placeholder) */
+        .project-image {
+            height: 200px;
+            background-color: #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 1.5em;
+            font-weight: 600;
+            border-bottom: 4px solid var(--primary-color);
+        }
+        /* Eğer görsel kullanırsan: .project-image img { width: 100%; height: 100%; object-fit: cover; } */
+
+        .project-info {
+            padding: 30px;
+        }
+
+        .project-info h2 {
+            font-size: 1.8em;
+            margin-top: 0;
+            color: var(--text-light);
+        }
+        
+        .project-info h2 span {
+            color: var(--primary-color);
+        }
+
+        .project-info p {
+            color: #aaa;
+            margin-bottom: 25px;
+            font-size: 1em;
+        }
+
+        /* TEKNOLOJİ ETİKETLERİ (TAGS) */
+        .project-tags {
+            margin-top: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(255, 152, 0, 0.2); /* Turuncu Saydam */
+            color: var(--secondary-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+font-size: 0.85em;
+font-weight: 600;
+border: 1px solid var(--secondary-color);
+}
+
+/* DETAY BUTONU */
+.detail-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.detail-button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+}
+
+/* Responsive Düzenleme */
+@media (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="about.html">Hakkımda</a></li>
+            <li><a href="projects.html" class="active">Projelerim</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+        </ul>
+    </nav>
+    <main class="projects-section">
+        <div class="container">
+            <h1>Efsanevi Projelerim: Yapay Zekadan Kodlama Sanatına</h1>
+            
+            <div class="project-grid">
+                
+                <div class="project-card">
+                    <div class="project-image">
+                         <span class="icon">🤖 AI Proje</span>
+                    </div>
+                    <div class="project-info">
+                        <h2>Akıllı Robotik Asistan: <span>Yapay Zeka</span></h2>
+                        <p>Gerçek zamanlı veri analizi ve doğal dil işleme (NLP) yetenekleriyle donatılmış otonom bir robotik asistanın geliştirilmesi. Makine öğrenimi algoritmaları kullanılarak karar verme süreçleri optimize edilmiştir.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">NLP</span>
+                            <span class="tag">Robotics</span>
+                        </div>
+                        <a href="#" class="detail-button">Detaylı İncele →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <span class="icon">🌐 Web Geliştirme</span>
+                    </div>
+                    <div class="project-info">
+                        <h2>Kurumsal Portföy Sitesi: <span>Tasarım Odaklı</span></h2>
+                        <p>Modern HTML5, CSS3 (Grid/Flexbox) ve saf JavaScript ile sıfırdan inşa edilmiş, mobil uyumlu (responsive) kurumsal bir portföy çözümü. Hız ve kullanıcı deneyimi ön plandadır.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3 (SASS)</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Responsive</span>
+                        </div>
+                        <a href="#" class="detail-button">Detaylı İncele →</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <span class="icon">📊 Veri Dashboard</span>
+                    </div>
+                    <div class="project-info">
+                        <h2>Gerçek Zamanlı Veri İzleme: <span>Dashboard</span></h2>
+                        <p>Büyük veri setlerini görselleştiren, etkileşimli ve dinamik bir yönetim paneli. Verimlilik ve anlık karar verme süreçlerini desteklemek amacıyla geliştirilmiştir.</p>
+                        <div class="project-tags">
+                            <span class="tag">React/Vue</span>
+                            <span class="tag">Data Visualization</span>
+                            <span class="tag">API Integration</span>
+                            <span class="tag">Frontend</span>
+                        </div>
+                        <a href="#" class="detail-button">Detaylı İncele →</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <span class="icon">📱 Mobil Uygulama</span>
+                    </div>
+                    <div class="project-info">
+                        <h2>Disiplin Takip Uygulaması: <span>Mobil</span></h2>
+                        <p>Kendi spor disiplinlerimden esinlenerek geliştirdiğim, günlük odaklanma ve görev takibini sağlayan basit bir mobil/web uygulaması.</p>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Local Storage</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">PWA (Ops.)</span>
+                        </div>
+                        <a href="#" class="detail-button">Detaylı İncele →</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </main>
+</body>
+</html> 

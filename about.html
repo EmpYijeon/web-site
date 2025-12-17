@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımda -Yasemin Akçin] | Mükemmel Portföy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Genel Stiller - KOYU TEMA (DARK MODE) */
+        :root {
+            --primary-color: #00bcd4; /* Açık Mavi/Turkuaz */
+            --secondary-color: #ff9800; /* Turuncu/Amber */
+            --bg-dark: #1e1e1e; /* Koyu Arka Plan */
+            --text-light: #f5f5f5; /* Açık Yazı Rengi */
+            --card-dark: #2a2a2a; /* Kart Arka Planı */
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+              margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark); 
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Navigasyon Stilleri */
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #333;
+            text-align: center;
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+
+        nav ul li {
+            display: inline-block;
+        }
+
+        nav ul li a {
+            display: block;
+            color: var(--text-light);
+            padding: 18px 25px;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary-color); 
+            color: var(--bg-dark);
+        }
+
+        /* Ana İçerik Konteyneri */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Giriş (Hero) Bölümü Stili */
+        .hero-about {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); 
+            padding: 100px 20px;
+            margin-bottom: 50px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .hero-about h2 {
+            font-size: 3.5em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px #000;
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            font-weight: 300;
+        }
+
+        /* Profil Detay Bölümü Stili (Flexbox) */
+        .profile-details {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 50px;
+            align-items: flex-start;
+            background-color: var(--card-dark);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            margin-bottom: 50px;
+        }
+
+        .profile-image {
+            flex: 0 0 300px; 
+            text-align: center;
+        }
+
+        .profile-image img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 50%;
+            border: 6px solid var(--secondary-color); 
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 0 20px rgba(255, 152, 0, 0.5); 
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s;
+        }
+
+        .profile-image img:hover {
+            transform: scale(1.05); 
+            box-shadow: 0 0 30px rgba(255, 152, 0, 0.8);
+        }
+
+        .profile-content {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .profile-content h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 30px;
+            font-size: 2em;
+        }
+        
+        .profile-content p {
+            color: #ccc;
+        }
+
+        /* Eğitim Listesi Stili */
+        .education-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .education-list li {
+            background-color: #333;
+            border-left: 5px solid var(--secondary-color);
+            padding: 12px 18px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .education-list li:hover {
+            background-color: #444;
+        }
+
+        /* Yetenekler ve İlerleme Çubuğu Stili */
+        .skills-list {
+            margin-top: 25px;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            background-color: #555;
+            border-radius: 5px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress {
+            background-color: var(--primary-color);
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease-in-out; 
+            box-shadow: 0 0 8px rgba(0, 188, 212, 0.7);
+        }
+
+        /* Hobiler Bölümü Stili (Dinamik Izgara) */
+        .hobbies-section {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .hobbies-section h3 {
+            font-size: 2.5em;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px;
+        }
+
+        .hobby-item {
+            background-color: var(--card-dark);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px var(--shadow-color);
+            transition: all 0.4s ease;
+            border: 1px solid #333;
+        }
+
+        .hobby-item:hover {
+            box-shadow: 0 15px 35px var(--shadow-color);
+            transform: translateY(-10px) scale(1.02); 
+            border-color: var(--primary-color);
+        }
+
+        .hobby-icon {
+            font-size: 3.5em;
+            display: block;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .hobby-item:hover .hobby-icon {
+            transform: rotate(10deg);
+        }
+
+        .hobby-item h4 {
+            color: var(--text-light);
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .hobby-item p {
+            color: #aaa;
+        }
+
+
+        /* Butonlar (CTA - Harekete Geçirici Çağrı) */
+        .cta-section {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 2px dashed #444;
+        }
+        
+        .cta-section h3 {
+             color: var(--text-light);
+             margin-bottom: 30px;
+        }
+
+        .button-cta {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--bg-dark);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin: 0 15px;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .button-cta:hover {
+            background-color: #00a0b7;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .button-cta.secondary {
+            background-color: var(--secondary-color);
+            color: var(--bg-dark);
+        }
+
+        .button-cta.secondary:hover {
+            background-color: #e68900;
+        }
+
+        /* Mobil Cihazlar İçin Duyarlı Tasarım */
+        @media (max-width: 992px) {
+            .profile-details {
+                flex-direction: column; 
+                align-items: center;
+                gap: 30px;
+            }
+            .profile-image {
+                flex: 0 0 100%;
+            }
+            .profile-image img {
+                max-width: 200px; 
+            }
+            .profile-content {
+                text-align: center;
+            }
+            .education-list {
+                text-align: left;
+                width: 100%;
+                max-width: 450px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="about.html" class="active">Hakkımda</a></li>
+            <li><a href="projects.html">Projelerim</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <section class="hero-about">
+            <h2>Merhaba! Ben Yasemin Akçin</h2>
+            <p class="tagline">Dijital Dünyanın Mimarı: Yaratıcılık, Kodlama ve Tutkunun Mükemmel Harmanı.</p>
+        </section>
+
+        <section class="profile-details">
+            <div class="profile-image">
+                <img src="images/profil.jpg" alt="Profil Resmi"> 
+            </div>
+            
+            <div class="profile-content">
+                <h3>Hakkımda</h3>
+                <p>
+                    Dijital dünyadaki en büyük tutkum, **sürekli öğrenme ve bilgi birikimimi derinleştirme arzumdur.** Bu tutku, hayatımın on yılı aşkın süresini kapsayan Futbol Hakemliği, Boks ve Atletizm gibi disiplinli alanlardan miras aldığım kararlılıkla birleşiyor. Sporun bana öğrettiği anlık odaklanma, yüksek stres altında analitik düşünme ve azim, şimdi Yapay Zeka ve Robotik Kodlama gibi en ileri teknoloji alanlarında kendimi geliştirmemin temelini oluşturuyor.
+
+Bu alandaki vizyonumu daima bir adım öteye taşımak için, akademik eğitimimin yanı sıra kendimi yoğun bir **sürekli eğitim yolculuğuna** adadım. Robotik kodlamanın temellerinden başlayarak, ileri düzey makine öğrenimi, derin öğrenme algoritmaları, büyük veri analizi ve modern kullanıcı arayüzü (UI/UX) tasarımı üzerine sayısız uzmanlık programına katılım gösterdim. Bu yoğun eğitim süreçlerinden geçerek bilgi birikimimi sürekli güncel tutuyor, her yeni projede en güncel ve efektif çözümleri uygulamayı hedefliyorum.
+
+Hayatımın bu yoğun temposu, her anı bir gelişim fırsatı olarak görmemi sağladı. İster bir spor müsabakasında ister karmaşık bir yazılım projesinde olsun, her zaman en üst düzeyde performans ve öğrenme odaklı bir süreçteyim. Bu birikimle, estetik ve işlevselliği birleştiren, disiplinli, yenilikçi ve **sürekli güncel bilgiyle desteklenmiş** dijital çözümler üretmeye hazırım.
+                </p>
+                
+                <h3>Eğitim Geçmişim</h3>
+                <ul class="education-list">
+                    <li>
+                        <strong>[Batman Üniversitesi]</strong> - [Bilgisayar Mühendisliği] (Onur Öğrencisi) ([2025] - [2029])
+                    </li>
+                    <li>
+                        <strong>[Online Akademi/Sertifika]</strong> - [Arduino ile robotik kodlama-Yapay Zeka Eğiimleri] (Tamamlandı)
+                    </li>
+                </ul>
+
+                <h3>Teknik Yetenekler (Skills)</h3>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML & CSS (SASS/LESS)</span>
+                            <span>%95</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript (ES6+)</span>
+                            <span>%85</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Figma / Tasarım Araçları</span>
+                            <span>%75</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hobbies-section">
+            <h3>İlgi Alanları ve Hayat Tutkum</h3>
+            <div class="hobby-grid">
+                <div class="hobby-item">
+                    <span class="hobby-icon">📸</span>
+                    <h4>Minimalist Fotoğrafçılık</h4>
+                    <p>Sadelikteki güzelliği yakalamak ve kodlamadan zihnimi arındırmak için bir tutku.</p>
+                </div>
+                <div class="hobby-item">
+                    <span class="hobby-icon">🔬</span>
+                    <h4>Yeni Teknolojiler Araştırması</h4>
+                    <p>Web 3.0, yapay zeka ve yeni framework'leri keşfetmek ve denemek.</p>
+                </div>
+                <div class="hobby-item">
+                    <span class="hobby-icon">♟️</span>
+                    <h4>Satranç / Strateji Oyunları</h4>
+                    <p>Analitik düşünce ve problem çözme yeteneğimi geliştiren vazgeçilmez hobim.</p>
+                </div>
+                <div class="hobby-item">
+                    <span class="hobby-icon">🏔️</span>
+                    <h4>Doğa Yürüyüşleri</h4>
+                    <p>Doğanın dinginliğinde ilham bulmak ve enerjimi yenilemek için.</p>
+                </div>
+                </div>
+        </section>
+
+        <section class="cta-section">
+             <h3>Benimle Çalışmaya Hazır Mısınız?</h3>
+             <a href="projects.html" class="button-cta">Tüm Başarılı Projelerimi Gör</a>
+             <a href="contact.html" class="button-cta secondary">Hemen İletişime Geç</a>
+        </section>
+
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBars = document.querySelectorAll('.progress');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%'; 
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 100); 
+            });
+        });
+    </script>
+
+</body>
+</html>  

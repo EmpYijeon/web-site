@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - [Adınız Soyadınız] | Bağlantı Kurun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Renk Paleti (Tüm site ile uyumlu) */
+        :root {
+            --primary-color: #00bcd4; /* Açık Mavi/Turkuaz */
+            --secondary-color: #ff9800; /* Turuncu/Amber */
+            --bg-dark: #121212; /* Ekstra Koyu Arka Plan */
+            --text-light: #e0e0e0; /* Açık Yazı Rengi */
+            --card-dark: #1e1e1e; /* Kart Arka Planı */
+            --shadow-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Genel Stiller ve Font */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark); 
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        h1 { color: var(--primary-color); font-weight: 700; font-size: 2.8em; text-align: center; margin-bottom: 50px; }
+
+        /* Navigasyon Stilleri */
+        nav ul {
+            list-style-type: none; margin: 0; padding: 0;
+            background-color: #1e1e1e; text-align: center; box-shadow: 0 1px 5px var(--shadow-color);
+        }
+        nav ul li { display: inline-block; }
+        nav ul li a {
+            display: block; color: var(--text-light); padding: 18px 25px;
+            text-decoration: none; transition: background-color 0.3s; font-weight: 500;
+        }
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary-color); color: var(--bg-dark);
+        }
+
+        /* YENİ GELİŞMİŞ İLETİŞİM DÜZENİ */
+        .contact-section {
+            padding: 80px 0;
+        }
+        
+        .contact-content-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* 1/3'ü bilgi, 2/3'ü form */
+            gap: 40px;
+            background-color: var(--card-dark);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 1px solid rgba(255, 152, 0, 0.1);
+        }
+
+        /* SOL BÖLÜM: İLETİŞİM BİLGİLERİ (GÖRSEL SÜSLEME) */
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-color), #00a0b7);
+            color: var(--bg-dark);
+            padding: 40px;
+            border-radius: 15px 0 0 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .info-item i {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: var(--secondary-color);
+            transition: transform 0.3s;
+        }
+        
+        .info-item:hover i {
+            transform: scale(1.1);
+        }
+
+        .social-links a {
+            color: var(--bg-dark);
+            font-size: 1.8em;
+            margin-right: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* SAĞ BÖLÜM: İLETİŞİM FORMU */
+        .contact-form {
+            padding: 40px;
+        }
+
+        label {
+            display: block; color: var(--text-light); font-weight: 600;
+            margin-top: 20px; margin-bottom: 5px; font-size: 1.1em;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%; padding: 15px; background-color: #333;
+            border: 1px solid #444; color: var(--text-light); border-radius: 8px;
+            transition: border-color 0.3s, box-shadow 0.3s; box-sizing: border-box; font-size: 1em;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); 
+            outline: none;
+        }
+
+        textarea { min-height: 150px; resize: vertical; }
+
+        .submit-button {
+            display: block; width: 100%; background-color: var(--primary-color);
+            color: var(--bg-dark); padding: 15px 0; border: none; border-radius: 8px;
+            cursor: pointer; font-weight: 700; font-size: 1.2em; margin-top: 30px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Düzenleme */
+        @media (max-width: 992px) {
+            .contact-content-grid {
+                grid-template-columns: 1fr; /* Tek sütuna düşür */
+            }
+            .contact-info {
+                border-radius: 15px 15px 0 0; /* Köşeleri yeniden ayarla */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="about.html">Hakkımda</a></li>
+            <li><a href="projects.html">Projelerim</a></li>
+            <li><a href="contact.html" class="active">İletişim</a></li>
+        </ul>
+    </nav>
+    
+    <main class="container contact-section">
+        <h1>Sınırları Zorlamak İçin Bana Ulaşın</h1>
+        
+        <div class="contact-content-grid">
+            
+            <div class="contact-info">
+                <div>
+                    <h2>Dijital Evrene Bir Mesaj Gönderin</h2>
+                    <p>
+                        Yapay Zeka, Robotik Kodlama veya Web Geliştirme projeleriniz için hazırım. Lütfen aklınızdaki fikri detaylıca paylaşın, size en kısa sürede dönüş yapacağım.
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>[yaseminakcin7@gmail.com]</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>[05411203280]</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>[Tekirdağ/Süleymanpaşa]</span>
+                    </div>
+
+                    <h3>Sosyal Medya</h3>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <label for="name">Adınız Soyadınız:</label>
+                    <input type="text" id="name" name="name" required>
+                    
+                    <label for="email">E-posta Adresiniz:</label>
+                    <input type="email" id="email" name="email" required> 
+                    
+                    <label for="subject">Konu:</label>
+                    <input type="text" id="subject" name="subject" required>
+
+                    <label for="message">Mesajınız (Proje Özeti):</label>
+                    <textarea id="message" name="message" required></textarea>
+                        <button type="submit" class="submit-button">Mesajı Dijital Evrene Gönder</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Gelişmiş Form Doğrulama ve Geri Bildirim
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+            event.preventDefault(); 
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Boş alan kontrolü
+            if (!name || !email || !subject || !message) {
+                alert('Lütfen tüm alanları doldurun. İşbirliği için bu önemli!');
+                return;
+            }
+
+            // E-posta formatı kontrolü
+            function validateEmail (mail) {
+                const re = /^\S+@\S+\.\S+$/;
+                return re.test(mail);
+            }
+            
+            if (!validateEmail(email)) {
+                alert('Geçerli bir e-posta adresi giriniz. Size geri dönüş yapabilmeliyim.');
+                return;
+            }
+
+            // Başarılı gönderim mesajı
+            alert('Mesajınız başarıyla iletildi! En kısa sürede size dönüş yapacağım.');
+            this.reset(); // Formu sıfırla
+        });
+    </script>
+</body>
+</html>  
